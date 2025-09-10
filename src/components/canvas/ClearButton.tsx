@@ -16,9 +16,9 @@ export default function ClearButton() {
             setDialogOpen(!dialogOpen);
           }}
           variant="outline"
-          className="w-6 h-6 bg-gray-100 border-gray-400 hover:bg-gray-200"
+          className="btn-base"
         >
-          <BrushCleaningIcon stroke="black" className="!h-5 !w-5" />
+          <BrushCleaningIcon stroke="black" className="btn-icon" />
         </Button>
       </Dialog.Trigger>
       <Dialog.Content className="">

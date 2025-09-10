@@ -1,6 +1,12 @@
 /* Tool Buttons Types */
 
 import { LucideIcon } from "lucide-react";
+import type { Session, User } from "@supabase/supabase-js";
+import { loginSchemaType } from "@/lib/schemas";
+
+export type FormProps = {
+  onSubmit: (data: loginSchemaType) => void;
+}
 
 export enum ToolMap {
   "pencil",
@@ -40,3 +46,11 @@ export type CanvasState = {
   setPencilThickness: (thickness: number) => void;
   setEraserThickness: (thickness: number) => void;
 };
+
+export interface AuthState {
+  session: Session | null;
+  user: User | null;
+  isAuthenticated: boolean;
+  setAuth: (session: Session | null) => void;
+  clearAuth: () => void;
+}

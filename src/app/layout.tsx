@@ -1,5 +1,6 @@
-import { Theme } from "@radix-ui/themes";
 import "./globals.css";
+import { Theme } from "@radix-ui/themes";
+import AuthProvider from "@/providers/AuthProvider";
 
 export default function RootLayout({
   children,
@@ -9,7 +10,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="">
-        <Theme accentColor="gray" appearance="light">{children}</Theme>
+        <AuthProvider>
+          <Theme accentColor="gray" appearance="light">
+            {children}
+          </Theme>
+        </AuthProvider>
       </body>
     </html>
   );

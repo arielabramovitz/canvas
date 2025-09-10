@@ -1,14 +1,14 @@
 "use client";
 
 import { Flex, Heading } from "@radix-ui/themes";
-import ToolButtons from "@/components/ui/ToolButtons";
-import ColorPicker from "@/components/ui/ColorPicker";
-import DropdownMenu from "@/components/ui/DropdownMenu";
-import ToolThickness from "@/components/ui/ToolThickness";
+import ToolButtons from "@/components/canvas/ToolButtons";
+import ColorPicker from "@/components/canvas/ColorPicker";
+import DropdownMenu from "@/components/canvas/DropdownMenu";
+import ToolThickness from "@/components/canvas/ToolThickness";
 import { Button } from "@/components/ui/button";
 import { UndoIcon, RedoIcon } from "lucide-react";
 import { useCanvasStore } from "@/stores/canvasStore";
-import ClearButton from "@/components/ui/ClearButton";
+import ClearButton from "@/components/canvas/ClearButton";
 
 export default function Toolbar() {
   const undo = useCanvasStore((state) => state.undo);
@@ -21,6 +21,7 @@ export default function Toolbar() {
       className="h-12 border-1 border-black rounded-md shadow-md pr-4"
       justify="between"
       align="center"
+      p="2"
     >
       {/* Toolbar Left */}
       <Flex align="center" gap="2">
@@ -30,17 +31,17 @@ export default function Toolbar() {
         <ClearButton />
         <Button
           variant="outline"
-          className="w-6 h-6 bg-gray-100 border-gray-400 hover:bg-gray-200"
+          className="btn-base"
           onClick={undo}
           disabled={strokes.length === 0}>
-          <UndoIcon stroke="black" className="!h-5 !w-5"/>
+          <UndoIcon className="btn-icon"/>
         </Button>
         <Button
           variant="outline"
-          className="w-6 h-6 bg-gray-100 border-gray-400 hover:bg-gray-200"
+          className="btn-base"
           onClick={redo}
           disabled={undoneStrokes.length === 0}>
-          <RedoIcon  stroke="black" className="!h-5 !w-5" />
+          <RedoIcon  className="btn-icon" />
         </Button>
       </Flex>
       {/* Toolbar Center */}

@@ -25,8 +25,8 @@ export default function ToolThickness() {
   return (
     <Popover.Root>
       <Popover.Trigger asChild>
-        <Button variant="outline" className="w-6 h-6 bg-gray-100 border-gray-400 hover:bg-gray-200">
-          <Settings2Icon className="!w-5 !h-5" />
+        <Button variant="outline" className="btn-base">
+          <Settings2Icon className="btn-icon" />
         </Button>
       </Popover.Trigger>
       <Popover.Portal>

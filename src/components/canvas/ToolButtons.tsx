@@ -21,14 +21,14 @@ export default function ToolButtons() {
                             transition-colors duration-200 h-6 w-6
                             ${
                               ToolMap[chosen as keyof typeof ToolMap] === index
-                                ? "bg-gray-600 text-white border-gray-600 hover:bg-gray-500"
-                                : "bg-gray-100 border-gray-400 hover:bg-gray-200"
+                                ? "btn-base-toggle"
+                                : "btn-base"
                             }`}
           key={index}
           onClick={() => setChosen(tool.name)}
         >
           <tool.icon
-            className={`!h-4 !w-4 ${ToolMap[chosen as keyof typeof ToolMap] === index ? "stroke-white" : " stroke-black"}`}
+            className={`btn-icon ${ToolMap[chosen as keyof typeof ToolMap] === index ? "btn-icon-toggle" : " "}`}
           />
         </Button>
       ))}
