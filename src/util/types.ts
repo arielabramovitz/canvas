@@ -8,6 +8,10 @@ export type FormProps = {
   onSubmit: (data: loginSchemaType) => void;
 }
 
+export type SetIsLoadingProps = {
+  setIsLoading: (isLoading: boolean) => void;
+}
+
 export enum ToolMap {
   "pencil",
   "eraser",
@@ -51,6 +55,7 @@ export interface AuthState {
   session: Session | null;
   user: User | null;
   isAuthenticated: boolean;
+  isLoading: boolean;
   setAuth: (session: Session | null) => void;
   clearAuth: () => void;
 }

@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { CanvasState } from "@/util/types";
-import { persist, createJSONStorage } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
 export const useCanvasStore = create<CanvasState>()(
   persist(
@@ -14,7 +14,7 @@ export const useCanvasStore = create<CanvasState>()(
       addStroke: (stroke) =>
         set((state) => ({
           strokes: [...state.strokes, stroke],
-          undoneStrokes: [], // clear redo history when new stroke is added
+          undoneStrokes: [],
         })),
 
       undo: () =>
@@ -50,7 +50,6 @@ export const useCanvasStore = create<CanvasState>()(
     }),
     {
       name: "canvas-store",
-      // storage: createJSONStorage(() => sessionStorage), // (optional) by default, 'localStorage' is used
     },
   ),
 );

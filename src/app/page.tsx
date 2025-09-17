@@ -16,7 +16,7 @@ export default function Home() {
               <AuthPage />
           </div>
       ) : (
-        <Flex gap="2" direction="column" className="p-8 h-screen">
+        <Flex direction="column" className="p-16 h-screen">
           <Toolbar />
           <Canvas />
         </Flex>

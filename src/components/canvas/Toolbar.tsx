@@ -18,10 +18,9 @@ export default function Toolbar() {
 
   return (
     <Flex
-      className="h-12 border-1 border-black rounded-md shadow-md pr-4"
+      className="h-12 border-1 bg-white rounded-b-none border-black rounded-md shadow-md pr-4"
       justify="between"
       align="center"
-      p="2"
     >
       {/* Toolbar Left */}
       <Flex align="center" gap="2">

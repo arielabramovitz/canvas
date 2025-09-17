@@ -1,17 +1,19 @@
 import {Button, Card, Inset, Flex, Box } from "@radix-ui/themes";
 // import { Button } from "../ui/button";
 import { useState } from "react";
+import { Loader2 } from "lucide-react";
 import LoginForm from "@/components/auth/LoginForm";
 import RegisterForm from "@/components/auth/RegisterForm";
 import { AnimatePresence, motion } from "framer-motion";
 
 export default function AuthCard() {
   const [currTab, setCurrTab] = useState<"login" | "register">("login");
+  const [isLoading, setIsLoading] = useState(false);
 
   const variants = {
-    enter: { opacity: 0, x: 10 },
+    enter: { opacity: 0, x: 0 },
     center: { opacity: 1, x: 0 },
-    exit: { opacity: 0, x: -10 },
+    exit: { opacity: 0, x: 0 },
   };
 
   return (
@@ -25,12 +27,14 @@ export default function AuthCard() {
           <Button
             onClick={() => setCurrTab("login")}
             className={currTab === "login" ? "form-tab-btn-toggled" : "form-tab-btn"}
+            disabled={isLoading}
           >
             Login
           </Button>
           <Button
             className={currTab === "register" ? "form-tab-btn-toggled" : "form-tab-btn"}
             onClick={() => setCurrTab("register")}
+            disabled={isLoading}
           >
             Register
           </Button>
@@ -49,7 +53,7 @@ export default function AuthCard() {
                 transition={{ duration: 0.3 }}
                 className="absolute inset-0 p-4"
               >
-                <LoginForm />
+                <LoginForm setIsLoading={setIsLoading} />
               </motion.div>
             )}
             {currTab === "register" && (
@@ -62,10 +66,15 @@ export default function AuthCard() {
                 transition={{ duration: 0.3 }}
                 className="absolute inset-0 p-4"
               >
-                <RegisterForm />
+                <RegisterForm setIsLoading={setIsLoading} />
               </motion.div>
             )}
           </AnimatePresence>
+          {isLoading && (
+            <div className="absolute inset-0 flex items-center justify-center bg-white bg-opacity-75 z-10">
+              <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+          )}
         </Box>
       </Inset>
     </Card>

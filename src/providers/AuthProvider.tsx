@@ -1,9 +1,6 @@
-// components/AuthProvider.tsx
-// A client component that listens to Supabase auth events and updates the Zustand store.
-
 'use client';
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/stores/authStore';
 import { createClient } from '@/util/supabase/supabaseClient';
@@ -14,11 +11,22 @@ interface AuthProviderProps {
 }
 
 export default function AuthProvider({ children }: AuthProviderProps) {
-  const setAuth = useAuthStore((state: AuthState) => state.setAuth);
+  const { setAuth, isLoading } = useAuthStore((state: AuthState) => ({
+    setAuth: state.setAuth,
+    isLoading: state.isLoading,
+  }));
   const router = useRouter();
-  const supabase = createClient()
+  const supabase = useMemo(() => createClient(), []); // Memoize Supabase client
 
   useEffect(() => {
+    // Fetch initial session
+    const getInitialSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      setAuth(session); // This will also set isLoading to false
+    };
+
+    getInitialSession();
+
     // Listen for auth state changes from Supabase
     const {
       data: { subscription },
@@ -36,7 +44,12 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     return () => {
       subscription.unsubscribe();
     };
-  }, [setAuth, router, supabase.auth]);
+  }, [setAuth, router, supabase]);
+
+  if (isLoading) {
+    // Optionally render a loading spinner or skeleton here
+    return <div>Loading authentication...</div>;
+  }
 
   return <>{children}</>;
 }

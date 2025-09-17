@@ -14,9 +14,11 @@ import {
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { loginSchemaType, loginSchema } from "@/lib/schemas";
-import {login} from "@/app/authActions"
+import { login } from "@/app/authActions";
+import { SetIsLoadingProps } from "@/util/types";
+import { Loader2 } from "lucide-react";
 
-export default function LoginForm() {
+export default function LoginForm({ setIsLoading }: SetIsLoadingProps) {
   const form = useForm<loginSchemaType>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -25,9 +27,14 @@ export default function LoginForm() {
     },
   });
 
-  const onSubmit = (data: loginSchemaType) => {
-    login(data)
-  }
+  const onSubmit = async (data: loginSchemaType) => {
+    setIsLoading(true);
+    try {
+      await login(data);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <Form {...form}>
@@ -59,7 +66,12 @@ export default function LoginForm() {
             </FormItem>
           )}
         />
-        <Button type="submit">Submit</Button>
+        <Button type="submit" disabled={form.formState.isSubmitting}>
+          {form.formState.isSubmitting && (
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          )}
+          Submit
+        </Button>
       </form>
     </Form>
   );

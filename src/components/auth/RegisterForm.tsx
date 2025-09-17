@@ -17,9 +17,11 @@ import { registerSchemaType, registerSchema } from "@/lib/schemas";
 import { register } from "@/app/authActions";
 import { useState } from "react";
 import ConfirmEmail from "@/components/auth/ConfirmEmail";
+import { SetIsLoadingProps } from "@/util/types";
+import { Loader2 } from "lucide-react";
 
 
-export default function RegisterForm() {
+export default function RegisterForm({ setIsLoading }: SetIsLoadingProps) {
   const [formSent, setFormSent] = useState(false);
   const form = useForm<registerSchemaType>({
     resolver: zodResolver(registerSchema),
@@ -30,18 +32,22 @@ export default function RegisterForm() {
     },
   });
 
-  const onSubmit = (data: registerSchemaType) => {
-    register(data).then((ret)=>{
+  const onSubmit = async (data: registerSchemaType) => {
+    setIsLoading(true);
+    try {
+      const ret = await register(data);
       if (ret) {
         setFormSent(true);
       }
-    })
-  }
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <>
       {formSent ? (
-        <ConfirmEmail/>
+        <ConfirmEmail email={form.getValues("email")} />
       ): (
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="w-full h-full space-y-6">
@@ -88,7 +94,12 @@ export default function RegisterForm() {
                 </FormItem>
               )}
             />
-            <Button type="submit">Submit</Button>
+            <Button type="submit" disabled={form.formState.isSubmitting}>
+              {form.formState.isSubmitting && (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              )}
+              Submit
+            </Button>
           </form>
         </Form>
       )}

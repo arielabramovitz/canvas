@@ -15,11 +15,7 @@ export default function Canvas() {
 
 
   const [isDrawing, setIsDrawing] = useState(false);
-  const [currStroke, setCurrStroke] = useState<Stroke>({
-    points: [],
-    color: currentTool==="pencil" ? currentColor : "#ffffff",
-    thickness: currentTool==="pencil" ? pencilThickness : eraserThickness,
-  });
+  const [currStroke, setCurrStroke] = useState<Stroke|null>(null);
 
   const redrawCanvas = useCallback(() => {
 
@@ -66,6 +62,7 @@ export default function Canvas() {
   };
 
   const drawPoint = (x: number, y: number) => {
+    if (!currStroke || currStroke.points.length === 0) return;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!ctx) return;
@@ -84,23 +81,25 @@ export default function Canvas() {
 
   const onMouseDown = (event: React.MouseEvent<Element, MouseEvent>) => {
     setIsDrawing(true);
+    const color = currentTool==="pencil" ? currentColor : "#ffffff";
+    const thickness = currentTool==="pencil" ? pencilThickness : eraserThickness;
     const point = getPosition(event);
     setCurrStroke({
       points: [point],
-      color: currentTool==="pencil" ? currentColor : "#ffffff",
-      thickness: currentTool==="pencil" ? pencilThickness : eraserThickness,
+      color: color,
+      thickness: thickness,
     });
   };
 
   const onMouseLeave = (event: React.MouseEvent<Element, MouseEvent>) => {
-    if (event.buttons === 1) {
+    if (event.buttons === 1 && currStroke) {
       setIsDrawing(false);
       addStroke(currStroke);
     }
   }
 
   const onMouseMove = (event: React.MouseEvent<Element, MouseEvent>) => {
-    if (!isDrawing) return;
+    if (!isDrawing || !currStroke) return;
     const point = getPosition(event);
     const newPoints = [...currStroke.points, point];
     const updatedStroke = { ...currStroke, points: newPoints };
@@ -110,7 +109,7 @@ export default function Canvas() {
 
   const onMouseUp = (event: React.MouseEvent<Element, MouseEvent>) => {
     setIsDrawing(false);
-    addStroke(currStroke);
+    addStroke(currStroke!);
   };
 
   const onMouseEnter = (event: React.MouseEvent<Element, MouseEvent>) => {
@@ -121,7 +120,7 @@ export default function Canvas() {
 
   return (
     <canvas
-      className="flex-1 border border-black rounded-md shadow-md"
+      className="flex-1 bg-white border-1 border-t-0 rounded-t-none border-black rounded-md shadow-md"
       ref={canvasRef}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
